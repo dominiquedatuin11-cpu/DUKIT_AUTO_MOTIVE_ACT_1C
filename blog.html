@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Automotive World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .blog-header h2 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .blog-header p {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .blog-posts {
+            display: grid;
+            gap: 40px;
+        }
+
+        .blog-post {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #e74c3c;
+            padding: 40px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .blog-post:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.2);
+            border-color: rgba(231, 76, 60, 0.5);
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .blog-date {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .blog-author {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95em;
+        }
+
+        .blog-category {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .blog-post h3 {
+            font-size: 1.8em;
+            margin: 15px 0 20px 0;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .blog-post p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .read-more:hover {
+            color: #fff;
+            border-color: #fff;
+            padding-bottom: 5px;
+        }
+
+        .blog-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(231, 76, 60, 0.4), transparent);
+            margin: 40px 0;
+        }
+
+    
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 Automotive Blog</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="blog-container">
+        <div class="blog-header">
+            <h2>Latest Articles</h2>
+            <p>Stay updated with automotive news, tips, and insights</p>
+        </div>
+
+        <div class="blog-posts">
+            <!-- Blog Post 1 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 April 1, 2026</span>
+                    <span class="blog-author">✍️ By Alex Johnson</span>
+                    <span class="blog-category">Performance</span>
+                </div>
+                <h3>The Evolution of Sportbike Technology</h3>
+                <p>
+                    Over the past decade, sportbike technology has evolved dramatically. From advanced fuel injection systems to 
+                    cutting-edge aerodynamics, modern sportbikes offer unprecedented levels of performance and handling. In this article, 
+                    we explore how these technological advancements have transformed the riding experience and what riders can expect 
+                    in the future.
+                </p>
+            </div>
+
+            <div class="blog-divider"></div>
+
+            <!-- Blog Post 2 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 March 28, 2026</span>
+                    <span class="blog-author">✍️ By Maria Chen</span>
+                    <span class="blog-category">Maintenance</span>
+                </div>
+                <h3>Essential Motorcycle Maintenance Tips</h3>
+                <p>
+                    Proper maintenance is crucial for keeping your motorcycle in peak condition. Whether you own a Honda, Kawasaki, 
+                    or Porsche motorcycle, these essential maintenance tips will help extend the lifespan of your bike and ensure 
+                    optimal performance. We cover everything from oil changes to tire inspection and brake maintenance.
+                </p>
+
+            </div>
+
+            <div class="blog-divider"></div>
+
+            <!-- Blog Post 3 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 March 25, 2026</span>
+                    <span class="blog-author">✍️ By David Rodriguez</span>
+                    <span class="blog-category">Safety</span>
+                </div>
+                <h3>Advanced Safety Features in Modern Motorcycles</h3>
+                <p>
+                    Safety should always be the top priority when riding a motorcycle. Modern bikes are equipped with advanced safety 
+                    features designed to protect riders in various conditions. This article discusses anti-lock braking systems (ABS), 
+                    traction control, cornering ABS, and other technologies that make riding safer than ever before.
+                </p>
+
+            </div>
+
+            <div class="blog-divider"></div>
+
+            <!-- Blog Post 4 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 March 22, 2026</span>
+                    <span class="blog-author">✍️ By Sarah Williams</span>
+                    <span class="blog-category">Lifestyle</span>
+                </div>
+                <h3>Choosing the Perfect Motorcycle for Your Lifestyle</h3>
+                <p>
+                    With so many motorcycles available in the market, choosing the right one can be overwhelming. This guide helps you 
+                    determine which type of motorcycle best suits your lifestyle and riding preferences. Whether you're looking for a 
+                    high-performance racer, a comfortable cruiser, or an adventure bike, we have recommendations for everyone.
+                </p>
+
+            </div>
+
+            <div class="blog-divider"></div>
+
+            <!-- Blog Post 5 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 March 19, 2026</span>
+                    <span class="blog-author">✍️ By James Mitchell</span>
+                    <span class="blog-category">Technology</span>
+                </div>
+                <h3>Exploring Motorcycle Engine Innovations</h3>
+                <p>
+                    Motorcycle engines have come a long way from their early days. Modern engines feature sophisticated fuel injection, 
+                    variable valve timing, and lightweight materials that enhance performance while reducing emissions. Discover the 
+                    innovations that make today's motorcycles more efficient and powerful than ever.
+                </p>
+
+            </div>
+
+            <div class="blog-divider"></div>
+
+            <!-- Blog Post 6 -->
+            <div class="blog-post">
+                <div class="blog-meta">
+                    <span class="blog-date">📅 March 16, 2026</span>
+                    <span class="blog-author">✍️ By Emily Thompson</span>
+                    <span class="blog-category">Reviews</span>
+                </div>
+                <h3>2026 Motorcycle Models Review and Comparison</h3>
+                <p>
+                    We've compiled a comprehensive review of the hottest new motorcycle models for 2026. From the latest Yamaha and 
+                    Honda offerings to Kawasaki's cutting-edge designs, this article provides detailed comparisons, specifications, 
+                    and performance metrics to help you make an informed decision when choosing your next bike.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

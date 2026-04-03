@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Models - Automotive Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏁 Porsche Models</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Honda.html">Honda</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+    <style>
+        .models-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px;
+        }
+
+        .models-container h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .model-card {
+            margin: 50px 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.6s ease;
+            z-index: 0;
+        }
+
+        .model-card:hover::before {
+            left: 100%;
+        }
+
+        .model-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(231, 76, 60, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(231, 76, 60, 0.25);
+        }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .model-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .model-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .model-card:hover .model-image img {
+            transform: scale(1.05);
+        }
+
+        .model-title-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .model-name {
+            color: #f39c12;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .model-title {
+            color: #fff;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0;
+            margin-bottom: 15px;
+        }
+
+        .model-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.15em;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .spec-box {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-box:hover {
+            background: rgba(231, 76, 60, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .spec-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .spec-value {
+            color: #fff;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .model-description {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .description-title {
+            color: #f39c12;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .description-text {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: rgba(102, 187, 106, 0.1);
+            border-left: 4px solid #66bb6a;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95em;
+        }
+
+        .feature-item::before {
+            content: '⚡ ';
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .model-header {
+                flex-direction: column;
+            }
+
+            .model-title {
+                font-size: 1.8em;
+            }
+
+            .models-container h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+
+
+    <main>
+        <div class="models-container">
+
+            <!-- 718 Cayman -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/1.webp" alt="Porsche 718 Cayman">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Mid-Engine Sports Car</div>
+                        <h2 class="model-title">718 Cayman</h2>
+                        <p class="model-tagline">"Pure Driving Pleasure"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">300 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">275 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">5.1 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">⭐ BALANCED PERFORMANCE</span>
+
+                        <div class="model-description">
+                            <div class="description-title">The Entry to Excellence</div>
+                            <p class="description-text">The 718 Cayman is the gateway to Porsche sports car ownership. With mid-engine layout and turbocharged power, it offers race-car agility with daily usability.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Mid-Engine Layout</div>
+                                <div class="feature-item">Lightweight Chassis</div>
+                                <div class="feature-item">Sport Suspension</div>
+                                <div class="feature-item">Track Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Boxster -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/2.png" alt="Porsche 718 Boxster">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Convertible Roadster</div>
+                        <h2 class="model-title">718 Boxster</h2>
+                        <p class="model-tagline">"Wind in Your Hair, Power at Your Feet"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">300 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">275 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">5.1 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🏁 ROADSTER CLASS</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Open Air Performance</div>
+                            <p class="description-text">Experience the thrill of open-top driving with the 718 Boxster. Its retractable soft top and responsive handling make every journey an adventure.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Retractable Softtop</div>
+                                <div class="feature-item">Dual Airbags</div>
+                                <div class="feature-item">Power Steering</div>
+                                <div class="feature-item">Cruise Control</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Cayman S -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/5.png" alt="Porsche 718 Cayman S">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">High-Performance Sports</div>
+                        <h2 class="model-title">718 Cayman S</h2>
+                        <p class="model-tagline">"Unleash the Beast"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.5L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">350 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">285 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">4.7 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🔥 ENHANCED POWER</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Where Performance Peaks</div>
+                            <p class="description-text">The 718 Cayman S delivers more potent turbocharged performance. With increased displacement and power, it's built for drivers who demand serious performance.</p>
+                            <div class="features-list">
+                                <div class="feature-item">2.5L Turbo Engine</div>
+                                <div class="feature-item">Sport Exhaust</div>
+                                <div class="feature-item">Upgraded Brakes</div>
+                                <div class="feature-item">Racing DNA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Cayman GTS 4.0 -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/7.png" alt="Porsche 718 Cayman GTS 4.0">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Naturally Aspirated Legend</div>
+                        <h2 class="model-title">718 Cayman GTS 4.0</h2>
+                        <p class="model-tagline">"The Purist's Choice"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">4.0L Flat-6</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">400 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">288 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">4.2 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">👑 ULTIMATE NATURALLY ASPIRATED</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Return of the Legend</div>
+                            <p class="description-text">The GTS 4.0 brings back the naturally aspirated flat-six engine. With high-revving character and raw driving engagement, it's the purist's ultimate sports car.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Naturally Aspirated</div>
+                                <div class="feature-item">High Revving</div>
+                                <div class="feature-item">Active Suspension</div>
+                                <div class="feature-item">Limited Production</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Cayman Style Edition -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/3.png" alt="Porsche 718 Cayman Style Edition">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Lifestyle Sports Car</div>
+                        <h2 class="model-title">718 Cayman Style Edition</h2>
+                        <p class="model-tagline">"Design Meets Performance"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">300 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">275 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">5.1 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🎨 STYLE FOCUSED</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Styling Excellence</div>
+                            <p class="description-text">The Cayman Style Edition combines Porsche performance with bespoke styling elements. Exclusive aesthetics make it stand out while maintaining sports car credibility.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Exclusive Styling</div>
+                                <div class="feature-item">Premium Interior</div>
+                                <div class="feature-item">Bespoke Wheels</div>
+                                <div class="feature-item">Limited Edition</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Boxster Style Edition -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/4.png" alt="Porsche 718 Boxster Style Edition">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Premium Lifestyle Roadster</div>
+                        <h2 class="model-title">718 Boxster Style Edition</h2>
+                        <p class="model-tagline">"Convertible Artistry"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">300 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">275 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">5.1 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">✨ LUXURY EDITION</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Refined Roadster</div>
+                            <p class="description-text">The Boxster Style Edition elevates the convertible experience with luxury appointments and exclusive styling. It's perfect for those who demand both beauty and performance.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Luxury Interior</div>
+                                <div class="feature-item">Exclusive Trim</div>
+                                <div class="feature-item">Premium Softtop</div>
+                                <div class="feature-item">Refined Ambiance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ <!-- 718 Spyder RS -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/8.png" alt="Porsche 718 Spyder RS">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Extreme Roadster</div>
+                        <h2 class="model-title">718 Boxster S</h2>
+                        <p class="model-tagline">"Raw Speed, Pure Adrenaline"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.5L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">500 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">308 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">3.6 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🏆 TRACK BEAST</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Extreme Performance</div>
+                            <p class="description-text">The Spyder RS is the ultimate roadster. With 500 horsepower from a naturally aspirated flat-six, it's track-focused madness in open air.</p>
+                            <div class="features-list">
+                                <div class="feature-item">4.0L NA Engine</div>
+                                <div class="feature-item">700+ Nm Torque</div>
+                                <div class="feature-item">Racing Suspension</div>
+                                <div class="feature-item">Lightweight Build</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+              <!-- 718 Spyder RS -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/6.png" alt="Porsche 718 Spyder RS">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Extreme Roadster</div>
+                        <h2 class="model-title">718 Boxster S</h2>
+                        <p class="model-tagline">"Raw Speed, Pure Adrenaline"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.5L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">500 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">308 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">3.6 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🏆 TRACK BEAST</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Extreme Performance</div>
+                            <p class="description-text">The Spyder RS is the ultimate roadster. With 500 horsepower from a naturally aspirated flat-six, it's track-focused madness in open air.</p>
+                            <div class="features-list">
+                                <div class="feature-item">4.0L NA Engine</div>
+                                <div class="feature-item">700+ Nm Torque</div>
+                                <div class="feature-item">Racing Suspension</div>
+                                <div class="feature-item">Lightweight Build</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Spyder RS -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/9.png" alt="Porsche 718 Spyder RS">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Extreme Roadster</div>
+                        <h2 class="model-title">718 Spyder RS</h2>
+                        <p class="model-tagline">"Raw Speed, Pure Adrenaline"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">4.0L Flat-6</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">500 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">308 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">3.6 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">🏆 TRACK BEAST</span>
+
+                        <div class="model-description">
+                            <div class="description-title">Extreme Performance</div>
+                            <p class="description-text">The Spyder RS is the ultimate roadster. With 500 horsepower from a naturally aspirated flat-six, it's track-focused madness in open air.</p>
+                            <div class="features-list">
+                                <div class="feature-item">4.0L NA Engine</div>
+                                <div class="feature-item">700+ Nm Torque</div>
+                                <div class="feature-item">Racing Suspension</div>
+                                <div class="feature-item">Lightweight Build</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 718 Cayman GT4 RS -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="porsche_pic/10.png" alt="Porsche 718 Cayman GT4 RS">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Ultimate Track Weapon</div>
+                        <h2 class="model-title">718 Cayman GT4 RS</h2>
+                        <p class="model-tagline">"Ring-Focused Monster"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">4.0L Flat-6</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">500 PS</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">315 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">3.5 sec</div>
+                            </div>
+                        </div>
+
+                        <span class="performance-badge">👹 NÜRBURGRING MASTER</span>
+
+                        <div class="model-description">
+                            <div class="description-title">The Ultimate Cayman</div>
+                            <p class="description-text">The GT4 RS is the most hardcore Cayman ever built. Developed on the Nürburgring, it's a track car you can legally drive anywhere.</p>
+                            <div class="features-list">
+                                <div class="feature-item">GT3 Engine</div>
+                                <div class="feature-item">Race Suspension</div>
+                                <div class="feature-item">Carbon Brakes</div>
+                                <div class="feature-item">Slick Tires Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

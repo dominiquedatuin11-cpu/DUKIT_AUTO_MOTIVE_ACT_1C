@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honda Models - Automotive Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏍️ Honda Models</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="porsche.html">Porsche</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <style>
+        .models-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px;
+        }
+
+        .models-container h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .model-card {
+            margin: 50px 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.6s ease;
+            z-index: 0;
+        }
+
+        .model-card:hover::before {
+            left: 100%;
+        }
+
+        .model-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(231, 76, 60, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(231, 76, 60, 0.25);
+        }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .model-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .model-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .model-card:hover .model-image img {
+            transform: scale(1.05);
+        }
+
+        .model-title-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .model-name {
+            color: #f39c12;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .model-title {
+            color: #fff;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0;
+            margin-bottom: 15px;
+        }
+
+        .model-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.15em;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .spec-box {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-box:hover {
+            background: rgba(231, 76, 60, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .spec-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .spec-value {
+            color: #fff;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .model-description {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .description-title {
+            color: #f39c12;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .description-text {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: rgba(102, 187, 106, 0.1);
+            border-left: 4px solid #66bb6a;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95em;
+        }
+
+        .feature-item::before {
+            content: '✓ ';
+            color: #66bb6a;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+    </style>
+
+        <div class="models-container">
+
+            <!-- Honda Civic -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/11.jpg" alt="Honda Civic">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Compact Sedan</div>
+                        <h2 class="model-title">Honda Civic</h2>
+                        <p class="model-tagline">"The Perfect Urban Companion"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L 4-cyl</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">158 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">200 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">MPG</div>
+                                <div class="spec-value">32 mpg</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">Why Choose Civic?</div>
+                            <p class="description-text">The Honda Civic is a legend in the compact sedan segment. Known for its reliability, fuel efficiency, and sporty handling, the Civic offers an unbeatable combination of performance and practicality.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Advanced Safety Tech</div>
+                                <div class="feature-item">Touchscreen Display</div>
+                                <div class="feature-item">Strong Build Quality</div>
+                                <div class="feature-item">Great Resale Value</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda Accord -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/12.jpg" alt="Honda Accord">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Midsize Sedan</div>
+                        <h2 class="model-title">Honda Accord</h2>
+                        <p class="model-tagline">"Elegance Meets Power"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L Turbo</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">192 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">210 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Seating</div>
+                                <div class="spec-value">5 Adults</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Premium Choice</div>
+                            <p class="description-text">The Honda Accord is the epitome of refinement and sophistication. With a turbocharged engine and luxurious interior, it delivers premium performance without the premium price tag.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Hybrid Option</div>
+                                <div class="feature-item">Adaptive Damping</div>
+                                <div class="feature-item">Premium Audio</div>
+                                <div class="feature-item">Spacious Interior</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda CR-V -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/13.jpg" alt="Honda CR-V">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Compact SUV</div>
+                        <h2 class="model-title">Honda CR-V</h2>
+                        <p class="model-tagline">"Adventure Awaits"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">2.0L i-VTEC</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">155 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">177 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Cargo</div>
+                                <div class="spec-value">1088L</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Family Explorer</div>
+                            <p class="description-text">The Honda CR-V is the perfect SUV for families. With versatile seating, excellent safety ratings, and impressive fuel economy, it's built for adventure without compromise.</p>
+                            <div class="features-list">
+                                <div class="feature-item">AWD Available</div>
+                                <div class="feature-item">Spacious Interior</div>
+                                <div class="feature-item">Top Safety Ratings</div>
+                                <div class="feature-item">Great for Off-Road</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda Jazz -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/16.jpg" alt="Honda Jazz">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Compact Hatchback</div>
+                        <h2 class="model-title">Honda Jazz</h2>
+                        <p class="model-tagline">"Smart Living on Wheels"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">1.5L i-VTEC</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">120 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">180 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">MPG</div>
+                                <div class="spec-value">35 mpg</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">Dynamic & Efficient</div>
+                            <p class="description-text">The Honda Jazz is the ultimate city car. With Magic Seats that fold flat and nimble handling, it gives you maximum flexibility for modern living.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Magic Seat Design</div>
+                                <div class="feature-item">Fuel Efficient</div>
+                                <div class="feature-item">Easy to Park</div>
+                                <div class="feature-item">Customizable</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda Pilot -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/15.jpg" alt="Honda Pilot">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Large SUV</div>
+                        <h2 class="model-title">Honda Pilot</h2>
+                        <p class="model-tagline">"Family Fortress on Wheels"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">3.5L V6</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">284 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">180 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Seating</div>
+                                <div class="spec-value">8 Passengers</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Ultimate Family SUV</div>
+                            <p class="description-text">The Honda Pilot is built for families who demand more. With three-row seating for up to 8 passengers and a powerful V6 engine, it's perfect for road trips.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Off-Road Ready</div>
+                                <div class="feature-item">Strong V6 Engine</div>
+                                <div class="feature-item">Comfortable Interior</div>
+                                <div class="feature-item">Family Luxury</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda HR-V -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/14.jpg" alt="Honda HR-V">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Subcompact SUV</div>
+                        <h2 class="model-title">Honda HR-V</h2>
+                        <p class="model-tagline">"Agile & Efficient"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">1.8L i-VTEC</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">105 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">165 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">MPG</div>
+                                <div class="spec-value">36 mpg</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Urban Explorer</div>
+                            <p class="description-text">The Honda HR-V is perfectly sized for city living. With compact dimensions and smart packaging, it delivers SUV practicality in a fun, easy-to-park package.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Compact Design</div>
+                                <div class="feature-item">Great Fuel Economy</div>
+                                <div class="feature-item">Versatile Cargo</div>
+                                <div class="feature-item">Easy to Maneuver</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda City -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/17.jpg" alt="Honda City">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Subcompact Sedan</div>
+                        <h2 class="model-title">Honda City</h2>
+                        <p class="model-tagline">"Smart Urban Sedan"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">1.5L i-VTEC</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">119 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">190 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Seating</div>
+                                <div class="spec-value">5 Adults</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">Affordably Stylish</div>
+                            <p class="description-text">The Honda City combines affordability with style. Perfect for first-time buyers and city dwellers, it offers reliability and fuel efficiency without compromise.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Affordable Price</div>
+                                <div class="feature-item">Fuel Efficient</div>
+                                <div class="feature-item">Good Resale Value</div>
+                                <div class="feature-item">City Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda Odyssey -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/18.jpg" alt="Honda Odyssey">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Premium Minivan</div>
+                        <h2 class="model-title">Honda Odyssey</h2>
+                        <p class="model-tagline">"The Family Luxury"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">3.5L V6</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">280 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">180 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Seating</div>
+                                <div class="spec-value">8 Passengers</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Family Powerhouse</div>
+                            <p class="description-text">The Honda Odyssey redefines family transportation. With three rows of spacious seating, advanced safety features, and a powerful V6 engine, it's built for families who value comfort and safety.</p>
+                            <div class="features-list">
+                                <div class="feature-item">3-Row Seating</div>
+                                <div class="feature-item">Twin Sliding Doors</div>
+                                <div class="feature-item">Power Tailgate</div>
+                                <div class="feature-item">Safety Suite</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda BR-V -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/19.jpg" alt="Honda BR-V">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">7-Seater SUV</div>
+                        <h2 class="model-title">Honda BR-V</h2>
+                        <p class="model-tagline">"Seven Seats, Endless Possibilities"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">1.5L i-VTEC</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">121 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">170 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Seating</div>
+                                <div class="spec-value">7 Passengers</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Practical Seven</div>
+                            <p class="description-text">The Honda BR-V offers exceptional practicality with 7 seats in an efficient package. Perfect for large families who want SUV appeal without the gas guzzler reputation.</p>
+                            <div class="features-list">
+                                <div class="feature-item">7-Seat Layout</div>
+                                <div class="feature-item">Flexible Cargo</div>
+                                <div class="feature-item">Great Value</div>
+                                <div class="feature-item">Family Friendly</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honda NSX -->
+            <div class="model-card">
+                <div class="model-header">
+                    <div class="model-image">
+                        <img src="honda_pic/20.jpg" alt="Honda NSX">
+                    </div>
+                    <div class="model-title-section">
+                        <div class="model-name">Hybrid Supercar</div>
+                        <h2 class="model-title">Honda NSX</h2>
+                        <p class="model-tagline">"The Future of Performance"</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Engine</div>
+                                <div class="spec-value">3.5L Twin-Turbo Hybrid</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Horsepower</div>
+                                <div class="spec-value">573 hp</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Top Speed</div>
+                                <div class="spec-value">307 km/h</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">0-100 km/h</div>
+                                <div class="spec-value">2.9 sec</div>
+                            </div>
+                        </div>
+
+                        <div class="model-description">
+                            <div class="description-title">The Apex Predator</div>
+                            <p class="description-text">The Honda NSX represents the pinnacle of Honda engineering. With a hybrid twin-turbocharged V6 and instant electric motor assistance, it's a supercar for the modern era.</p>
+                            <div class="features-list">
+                                <div class="feature-item">Hybrid Power</div>
+                                <div class="feature-item">All-Wheel Drive</div>
+                                <div class="feature-item">Carbon Body</div>
+                                <div class="feature-item">Track Beast</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</body>
+</html>
